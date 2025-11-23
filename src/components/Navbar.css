@@ -1,0 +1,125 @@
+/* Navbar — cleaned and consolidated
+   - Single mobile (<=720px) and desktop (>=721px) rules
+   - Removed duplicated/overlapping selectors
+   - Preserves hover underline animation and responsive order
+*/
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: var(--bg);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+/* Underline hover animation (kept intact) */
+.navbar a {
+  position: relative;
+  text-decoration: none;
+}
+.navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #007bff;
+  transition: width 0.28s cubic-bezier(.22,.9,.3,1);
+}
+.navbar a:hover::after { width: 100%; }
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color) !important;
+  text-decoration: none;
+  font-weight: 700;
+}
+.brand img { width: 40px; height: 40px; }
+
+/* Primary nav links */
+.nav-links {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links li a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--text-color);
+  transition: background .18s ease, color .18s ease;
+}
+.nav-links li a:hover { background: var(--link-hover-bg); }
+
+/* Right-side controls (WhatsApp, CV, ThemeToggle) */
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cv-link { font-weight: 600; color: var(--text-color); text-decoration: none; }
+
+/* WhatsApp SVG sizing (used only in navbar) */
+.contact-whatsapp svg { width: 28px; height: 28px; display: block; }
+
+/* Theme toggle sizing preserved */
+.theme-toggle {
+  width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: none; font-size: 20px; cursor: pointer;
+}
+
+/* ---------- Mobile (<=720px) ---------- */
+@media (max-width: 720px) {
+  /* Hide WhatsApp icon on mobile as requested */
+  .top-contact .contact-whatsapp { display: none; }
+
+  .cv-link { font-size: 15px; }
+  .theme-toggle { font-size: 22px; }
+
+  /* Mobile hamburger toggle visible */
+  .nav-toggle { display: inline-block; background: none; border: none; padding: 8px; }
+
+  .hamburger, .hamburger::before, .hamburger::after {
+    height: 2px; background: currentColor; transition: background .2s ease;
+  }
+  .hamburger { width: 22px; position: relative; display: block; }
+  .hamburger::before, .hamburger::after { content: ''; position: absolute; left: 0; width: 22px; }
+  .hamburger::before { top: -6px; } .hamburger::after { top: 6px; }
+
+  /* Mobile nav menu (dropdown) */
+  .nav-links {
+    position: absolute; top: 64px; right: 12px; flex-direction: column;
+    background: var(--bg); padding: 12px; border-radius: 10px; display: none;
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* ---------- Tablet / Desktop (>=721px) ---------- */
+@media (min-width: 721px) {
+  /* Hide hamburger on larger screens */
+  .nav-toggle { display: none !important; }
+
+  /* Center the nav links */
+  .nav-links { position: absolute; left: 50%; transform: translateX(-50%); }
+
+  /* Ensure controls are right-aligned */
+  .top-contact { margin-left: auto; }
+
+  /* Slightly larger whatsapp svg on larger screens */
+  .contact-whatsapp svg { width: 30px; height: 30px; }
+
+  .theme-toggle { width: 34px; height: 34px; }
+}
+
+/* End of Navbar.css */

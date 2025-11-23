@@ -1,0 +1,17 @@
+.reveal{
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .45s ease, transform .45s ease;
+  /* allow per-item staggering via --delay */
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal--visible{
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .reveal, .reveal--visible{ transition: none !important; transform: none !important; }
+}

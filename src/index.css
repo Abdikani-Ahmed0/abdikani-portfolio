@@ -1,0 +1,72 @@
+/* index.css - base resets and focus rules */
+:root{
+  box-sizing: border-box;
+}
+*,*::before,*::after{ box-sizing: inherit; }
+
+html,body{ margin:0; padding:0; min-height:100%; }
+
+a{ color: var(--accent); font-weight:500; text-decoration: none; }
+a:hover{ color: color-mix(in srgb, var(--accent) 80%, black 20%); }
+
+body{
+  margin:0;
+  min-width:320px;
+  min-height:100vh;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: var(--body-font-size);
+  line-height:1.6;
+}
+
+/* Skip link for keyboard users */
+.skip-link{
+  position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
+}
+.skip-link:focus, .skip-link:active{
+  left:1rem; top:1rem; width:auto; height:auto; background:var(--card-bg); color:var(--text-color);
+  padding:.5rem .75rem; border-radius:6px; z-index:9999;
+}
+
+/* Focus & accessibility */
+:focus-visible{ outline:3px solid color-mix(in srgb, var(--accent) 60%, white 20%); outline-offset:3px; }
+
+button,a,input,textarea,select{ font-family: inherit; }
+
+/* Buttons base */
+button{
+  border-radius:8px; border:1px solid transparent; padding:.6em 1.1em; font-size:1rem; font-weight:500;
+  background: var(--card-bg); color: var(--text-color); cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+button:hover{ transform: translateY(-2px); }
+
+/* Quick, low-risk accessibility fixes suggested by Lighthouse audit:
+   - darken small/utility links (social/footer) on light theme for contrast
+   - add a small hit area for tiny links in navbar/top-contact/footer
+   - hide carousel dot controls from assistive tech when container is aria-hidden
+*/
+.contact-wrap .social-link,
+.contact-wrap .social-link span,
+.social-link{ color: var(--text-color); }
+html.dark .contact-wrap .social-link,
+html.dark .social-link{ color: var(--accent); }
+
+.site-footer a{ color: var(--text-color); }
+html.dark .site-footer a{ color: inherit; }
+
+/* Add small padding to compact links so touch targets meet minimum size.
+   Scope to touch devices and smaller viewports to avoid desktop layout shifts.
+   Uses pointer:coarse when available, plus a sensible max-width fallback. */
+@media (pointer: coarse), (max-width: 900px) {
+  .top-contact a,
+  .contact-wrap .social-link,
+  .site-footer a{
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+}
+
+/* When carousel dots container is hidden from AT, remove it from layout/tab flow */
+.carousel-dots[aria-hidden="true"]{ display:none !important; }

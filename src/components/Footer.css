@@ -1,0 +1,12 @@
+/* Footer.css - footer layout and subtle dark background */
+
+.site-footer{
+  padding: 2rem 1rem;
+  background: transparent;
+  color: inherit;
+}
+.site-footer .container{ max-width:1100px; margin:0 auto; text-align:center; padding: 0 16px; }
+.site-footer p{ margin:0; opacity:0.8; font-size:.95rem; }
+
+/* subtle separation in dark mode */
+html.dark .site-footer{ background: rgba(255,255,255,0.02); }

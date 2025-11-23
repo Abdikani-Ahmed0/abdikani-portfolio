@@ -1,0 +1,36 @@
+/* Contact.css - contact form + links */
+
+.contact-wrap{ max-width:780px; margin:0 auto; display:grid; gap:1rem; padding: 0 16px; }
+.contact-wrap p{ color: var(--text-color); line-height:1.6; }
+
+.contact-form{ display:grid; gap:.65rem; }
+.contact-form input, .contact-form textarea{
+  padding:.6rem .8rem; border-radius:8px; border:1px solid var(--border);
+  background: var(--card-bg); color: var(--text-color);
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.contact-form input:focus, .contact-form textarea:focus{
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), .06);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent 60%);
+  outline: none;
+}
+
+/* require name + valid email + message (front-end visual) */
+.contact-form input[required], .contact-form textarea[required]{
+  box-shadow: none;
+}
+
+/* submit */
+.contact-form button{
+  padding:.6rem 1rem; border-radius:8px; background: linear-gradient(90deg,var(--accent),var(--secondary)); color:#fff; border:none; cursor:pointer;
+}
+.contact-form button:hover{ transform: translateY(-2px); box-shadow: 0 16px 36px rgba(var(--accent-rgb), .12); }
+
+/* socials inline */
+.contact-wrap .social-link{ display:inline-flex; gap:8px; align-items:center; color:var(--accent); text-decoration:none; margin-right:.6rem; }
+
+/* responsive */
+@media (max-width:700px){
+  .contact-wrap{ padding:0 12px; }
+  .contact-form button{ width:100%; }
+}

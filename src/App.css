@@ -1,0 +1,69 @@
+/* App.css - global layout, container, headings, buttons, spacing */
+
+/* container: center content and fix wide-desktop left bias */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* page sections */
+.page-section{
+  padding: clamp(2.25rem, 6vw, 6rem) 1.25rem;
+  min-height: 60vh;
+  animation: fadeIn .45s ease;
+}
+
+/* global headers & section titles (centered) */
+.section-title, h1, h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  line-height: 1.12;
+}
+.section-title::after{
+  content:'';
+  display:block;
+  width:64px;
+  height:4px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--secondary) 60%, var(--accent) 40%));
+  margin:.6rem auto 1.2rem auto;
+  border-radius:3px;
+}
+
+/* hero offset for top pages */
+.hero-section{ text-align:center; }
+
+/* body text */
+p{ color: var(--text-color); font-size: clamp(.98rem, 1.15vw, var(--body-font-size)); line-height:1.7; }
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:.6rem 1rem; border-radius:10px; border:1px solid transparent;
+  background: transparent; color: var(--text-color); cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.btn.small{ padding:.45rem .7rem; font-size:.95rem; }
+.btn.tiny{ padding:.35rem .6rem; font-size:.85rem; }
+
+.btn.primary{
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+  color:#fff;
+  box-shadow: 0 14px 34px rgba(var(--accent-rgb), .16);
+  border-color: transparent;
+  padding: .72rem 1.2rem;
+  font-weight: 600;
+}
+.btn.primary:hover{ box-shadow: 0 20px 44px rgba(var(--accent-rgb), .16); transform: translateY(-3px); }
+
+/* focus */
+.btn:focus-visible, a:focus-visible{ outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent 70%); outline-offset:4px; }
+
+/* fix for very wide screens; avoid content left bias */
+@media (min-width: 1600px){
+  .container{ max-width: 1400px; }
+}
+
+/* fade animation */
+@keyframes fadeIn{ from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform: translateY(0); } }

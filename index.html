@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdikani Dev Portfolio</title>
+  <meta name="description" content="Portfolio of Abdikani Ahmed Abdi — IT graduate specializing in web development, networking, and cybersecurity. Explore projects, skills, and contact information." />
+  <!-- Open Graph / Social meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abdikani — Portfolio" />
+  <meta property="og:description" content="Professional IT Portfolio — Web Dev, React, WordPress, Cybersecurity" />
+  <!-- Using the Vercel deployment domain for social preview -->
+  <meta property="og:image" content="https://abdikani-portfolio.vercel.app/images/profile-1200.webp" />
+  <meta property="og:url" content="https://abdikani-portfolio.vercel.app" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abdikani — Portfolio" />
+  <meta name="twitter:description" content="Professional IT Portfolio — Web Dev, React, WordPress, Cybersecurity" />
+  <meta name="twitter:image" content="https://abdikani-portfolio.vercel.app/images/profile-1200.webp" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Combined Google Fonts request (reduces round-trips) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Preload likely LCP image (avatar/profile) to improve LCP on mobile. Use the same URL the page uses to avoid 'preload not used' warnings. -->
+  <link rel="preload" as="image" href="/images/profile.jpg">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <!-- Structured data (Person) for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Abdikani Ahmed Abdi",
+      "jobTitle": "Front-End Developer",
+      "sameAs": [
+        "https://github.com/Abdikani-Ahmed0",
+        "https://www.linkedin.com/in/abdikani-ahmed-abdi-06ba29184"
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

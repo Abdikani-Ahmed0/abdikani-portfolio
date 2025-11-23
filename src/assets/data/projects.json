@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "title": "Macmacaan Store",
+    "description": "Desserts e-commerce site (Macmacaan Store) — a WordPress/e-commerce showcase.",
+    "link": "#",
+    "image": "/images/macmacaan.jpg",
+    "tags": ["wordpress", "e-commerce"],
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Casri Electronics",
+    "description": "Casri Electronics — a WordPress e-commerce showcase for the latest electronic gadgets and accessories.",
+    "link": "#",
+    "image": "/images/project1.jpg",
+    "tags": ["wordpress", "e-commerce", "electronics", "online store"]
+  },
+  {
+    "id": 3,
+    "title": "SomFind ",
+    "description": "SomFind directory website — a WordPress platform for local business listings.",
+    "link": "#",
+    "image": "/images/project2.jpg",
+    "tags": ["wordpress", "directory", "local business", "community"]
+  }
+]

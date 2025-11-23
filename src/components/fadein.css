@@ -1,0 +1,10 @@
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-in-section.show {
+  opacity: 1;
+  transform: translateY(0px);
+}
